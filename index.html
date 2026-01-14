@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Symphony - End-to-End Workflow</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
     <style>
         :root {
             --symphony-purple: #6B4EE6;
@@ -14,14 +14,14 @@
             --symphony-green: #10B981;
             --symphony-orange: #F59E0B;
             --symphony-pink: #EC4899;
-            --bg-dark: #1A1B23;
-            --bg-card: #252730;
-            --bg-card-hover: #2E2F3A;
-            --text-primary: #F1F5F9;
-            --text-secondary: #CBD5E1;
+            --bg-dark: #FAFBFC;
+            --bg-card: #FFFFFF;
+            --bg-card-hover: #F8F9FA;
+            --text-primary: #1A1B23;
+            --text-secondary: #64748B;
             --text-muted: #94A3B8;
-            --border-subtle: rgba(255,255,255,0.12);
-            --border-glow: rgba(107, 78, 230, 0.3);
+            --border-subtle: rgba(0,0,0,0.08);
+            --border-glow: rgba(107, 78, 230, 0.2);
         }
 
         * {
@@ -35,7 +35,7 @@
         }
 
         body {
-            font-family: 'DM Sans', sans-serif;
+            font-family: 'Roboto', sans-serif;
             background: var(--bg-dark);
             color: var(--text-primary);
             line-height: 1.6;
@@ -43,9 +43,9 @@
         }
 
         h1, h2, h3, h4, h5, h6 {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Roboto', sans-serif;
             letter-spacing: -0.02em;
-            font-weight: 600;
+            font-weight: 500;
         }
 
         h1 {
@@ -66,9 +66,9 @@
             right: 0;
             bottom: 0;
             background: 
-                radial-gradient(ellipse 80% 50% at 20% 20%, rgba(107, 78, 230, 0.15) 0%, transparent 50%),
-                radial-gradient(ellipse 60% 40% at 80% 80%, rgba(6, 182, 212, 0.1) 0%, transparent 50%),
-                radial-gradient(ellipse 40% 30% at 50% 50%, rgba(236, 72, 153, 0.05) 0%, transparent 50%);
+                radial-gradient(ellipse 80% 50% at 20% 20%, rgba(107, 78, 230, 0.04) 0%, transparent 50%),
+                radial-gradient(ellipse 60% 40% at 80% 80%, rgba(6, 182, 212, 0.03) 0%, transparent 50%),
+                radial-gradient(ellipse 40% 30% at 50% 50%, rgba(236, 72, 153, 0.02) 0%, transparent 50%);
             pointer-events: none;
             z-index: 0;
         }
@@ -80,81 +80,17 @@
             right: 0;
             bottom: 0;
             background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-            opacity: 0.02;
+            opacity: 0.01;
             pointer-events: none;
             z-index: 1;
         }
 
-        /* Header */
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 100;
-            padding: 1.5rem 3rem;
-            background: rgba(26, 27, 35, 0.8);
-            backdrop-filter: blur(20px);
-            border-bottom: 1px solid var(--border-subtle);
-        }
-
-        .header-content {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            font-family: 'Inter', sans-serif;
-            font-size: 1.75rem;
-            font-weight: 600;
-            letter-spacing: -0.02em;
-            color: var(--text-primary);
-            text-decoration: none;
-        }
-
-        .logo-icon {
-            width: 36px;
-            height: 36px;
-            background: linear-gradient(135deg, var(--symphony-purple), var(--symphony-cyan));
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .logo-icon svg {
-            width: 20px;
-            height: 20px;
-        }
-
-        nav {
-            display: flex;
-            gap: 2.5rem;
-        }
-
-        nav a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: color 0.2s;
-        }
-
-        nav a:hover {
-            color: var(--text-primary);
-        }
 
         /* Main Content */
         main {
             position: relative;
             z-index: 2;
-            padding-top: 100px;
+            padding-top: 0;
         }
 
         /* Hero Section */
@@ -169,28 +105,6 @@
             position: relative;
         }
 
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.5rem 1rem;
-            background: rgba(107, 78, 230, 0.15);
-            border: 1px solid rgba(107, 78, 230, 0.3);
-            border-radius: 100px;
-            font-size: 0.85rem;
-            color: var(--symphony-purple);
-            margin-bottom: 2rem;
-            animation: fadeInUp 0.8s ease-out;
-        }
-
-        .hero-badge::before {
-            content: '';
-            width: 8px;
-            height: 8px;
-            background: var(--symphony-purple);
-            border-radius: 50%;
-            animation: pulse 2s infinite;
-        }
 
         @keyframes pulse {
             0%, 100% { opacity: 1; transform: scale(1); }
@@ -198,22 +112,14 @@
         }
 
         .hero h1 {
-            font-family: 'Inter', sans-serif;
-            font-size: clamp(3rem, 8vw, 5.5rem);
+            font-family: 'Roboto', sans-serif;
+            font-size: 60px;
             font-weight: 700;
             letter-spacing: -0.03em;
             line-height: 1.1;
             margin-bottom: 1.5rem;
             max-width: 900px;
             animation: fadeInUp 0.8s ease-out 0.1s both;
-        }
-
-        .hero h1 em {
-            font-style: italic;
-            background: linear-gradient(135deg, var(--symphony-purple), var(--symphony-cyan));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
         }
 
         .hero p {
@@ -236,60 +142,65 @@
         }
 
         /* Workflow Overview Graphic */
-        .workflow-overview {
-            width: 100%;
-            max-width: 1000px;
+        .workflow-phases {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5rem;
             margin: 3rem auto;
-            padding: 3rem;
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: 24px;
+            max-width: 1000px;
             animation: fadeInUp 0.8s ease-out 0.3s both;
         }
 
-        .workflow-phases {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-
         .phase-card {
-            flex: 1;
             min-width: 200px;
-            padding: 2rem;
-            background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);
-            border: 1px solid var(--border-subtle);
-            border-radius: 16px;
+            max-width: 200px;
+            width: 200px;
+            height: 200px;
+            padding: 1.5rem;
             text-align: center;
             transition: all 0.3s ease;
             cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: none;
+            aspect-ratio: 1 / 1;
+            flex-shrink: 0;
+            gap: 0.25rem;
+        }
+
+        .phase-card.phase-1 {
+            background: linear-gradient(135deg, var(--symphony-purple), var(--symphony-purple-dark));
+        }
+
+        .phase-card.phase-2 {
+            background: linear-gradient(135deg, var(--symphony-blue), var(--symphony-cyan));
+        }
+
+        .phase-card.training {
+            background: linear-gradient(135deg, var(--symphony-pink), var(--symphony-orange));
         }
 
         .phase-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--border-glow);
-            box-shadow: 0 20px 40px -20px rgba(107, 78, 230, 0.3);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.3);
         }
-
-        .phase-card.phase-1:hover { border-color: rgba(107, 78, 230, 0.5); }
-        .phase-card.phase-2:hover { border-color: rgba(6, 182, 212, 0.5); }
-        .phase-card.training:hover { border-color: rgba(236, 72, 153, 0.5); }
 
         .phase-icon {
             width: 64px;
             height: 64px;
-            margin: 0 auto 1rem;
+            margin: 0 0 -12px 0;
             border-radius: 16px;
             display: flex;
             align-items: center;
             justify-content: center;
+            background: transparent;
+            flex-shrink: 0;
         }
-
-        .phase-1 .phase-icon { background: linear-gradient(135deg, var(--symphony-purple), var(--symphony-purple-dark)); }
-        .phase-2 .phase-icon { background: linear-gradient(135deg, var(--symphony-blue), var(--symphony-cyan)); }
-        .training .phase-icon { background: linear-gradient(135deg, var(--symphony-pink), var(--symphony-orange)); }
 
         .phase-icon svg {
             width: 32px;
@@ -298,33 +209,37 @@
         }
 
         .phase-card h3 {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Roboto', sans-serif;
             font-size: 1.5rem;
-            font-weight: 600;
+            font-weight: 500;
             letter-spacing: -0.02em;
-            margin-bottom: 0.5rem;
+            margin: 0;
+            color: white;
+            line-height: 1.1;
         }
 
         .phase-card p {
             font-size: 0.9rem;
-            color: var(--text-secondary);
+            color: rgba(255, 255, 255, 0.9);
+            margin: 0;
+            line-height: 1.2;
         }
 
         .phase-connector {
-            width: 60px;
-            height: 2px;
-            background: linear-gradient(90deg, var(--border-subtle), var(--symphony-purple), var(--border-subtle));
+            width: 24px;
+            height: 24px;
             position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .phase-connector::after {
-            content: '→';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            color: var(--symphony-purple);
-            font-size: 1.2rem;
+            content: '↓';
+            color: #000000;
+            font-size: 1.5rem;
+            font-weight: 300;
+            line-height: 1;
         }
 
         /* Scenario Section */
@@ -340,7 +255,7 @@
         }
 
         .scenario-header h2 {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Roboto', sans-serif;
             font-size: 3rem;
             font-weight: 700;
             letter-spacing: -0.03em;
@@ -361,30 +276,36 @@
         .scenario-card {
             padding: 2rem;
             background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
+            border: none;
             border-radius: 16px;
             transition: all 0.3s ease;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
         }
 
         .scenario-card:hover {
             background: var(--bg-card-hover);
-            border-color: var(--border-glow);
         }
 
         .scenario-card-icon {
-            width: 48px;
-            height: 48px;
-            background: rgba(107, 78, 230, 0.15);
-            border-radius: 12px;
+            width: 32px;
+            height: 32px;
+            background: transparent;
             display: flex;
             align-items: center;
             justify-content: center;
             margin-bottom: 1rem;
-            font-size: 1.5rem;
+        }
+
+        .scenario-card-icon svg {
+            width: 32px;
+            height: 32px;
+            color: #000000;
+            stroke: #000000;
+            fill: none;
         }
 
         .scenario-card h4 {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Roboto', sans-serif;
             font-size: 1.1rem;
             font-weight: 600;
             letter-spacing: -0.02em;
@@ -411,6 +332,7 @@
             right: 0;
             height: 1px;
             background: linear-gradient(90deg, transparent, var(--border-subtle), transparent);
+            opacity: 0.5;
         }
 
         .phase-content {
@@ -426,7 +348,7 @@
         }
 
         .phase-number {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Roboto', sans-serif;
             font-size: 5rem;
             font-weight: 700;
             letter-spacing: -0.04em;
@@ -451,7 +373,7 @@
         }
 
         .phase-header-text h2 {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Roboto', sans-serif;
             font-size: 2.5rem;
             font-weight: 700;
             letter-spacing: -0.03em;
@@ -476,13 +398,13 @@
             align-items: center;
             padding: 3rem;
             background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
+            border: none;
             border-radius: 24px;
             transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
         }
 
         .step-card:hover {
-            border-color: var(--border-glow);
         }
 
         .step-card.reverse {
@@ -503,7 +425,7 @@
             gap: 0.5rem;
             padding: 0.4rem 0.8rem;
             background: rgba(107, 78, 230, 0.15);
-            border-radius: 6px;
+            border-radius: 999px;
             font-size: 0.75rem;
             font-weight: 600;
             color: var(--symphony-purple);
@@ -523,7 +445,7 @@
         }
 
         .step-info h3 {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Roboto', sans-serif;
             font-size: 1.75rem;
             font-weight: 600;
             letter-spacing: -0.02em;
@@ -568,11 +490,11 @@
 
         /* Mock UI Components */
         .mock-ui {
-            background: #1E1F28;
-            border: 1px solid var(--border-subtle);
+            background: #F8F9FA;
+            border: none;
             border-radius: 16px;
             overflow: hidden;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
         }
 
         .mock-ui-header {
@@ -580,8 +502,8 @@
             align-items: center;
             gap: 0.5rem;
             padding: 0.75rem 1rem;
-            background: rgba(255,255,255,0.03);
-            border-bottom: 1px solid var(--border-subtle);
+            background: rgba(0,0,0,0.02);
+            border-bottom: none;
         }
 
         .mock-ui-dot {
@@ -608,17 +530,17 @@
 
         /* Upload UI */
         .upload-zone {
-            border: 2px dashed var(--border-subtle);
+            border: none;
             border-radius: 12px;
             padding: 2rem;
             text-align: center;
             margin-bottom: 1.5rem;
             transition: all 0.3s ease;
+            background: rgba(0,0,0,0.01);
         }
 
         .upload-zone:hover {
-            border-color: var(--symphony-purple);
-            background: rgba(107, 78, 230, 0.05);
+            background: rgba(107, 78, 230, 0.03);
         }
 
         .upload-icon {
@@ -654,7 +576,7 @@
             align-items: center;
             gap: 0.75rem;
             padding: 0.75rem 1rem;
-            background: rgba(255,255,255,0.03);
+            background: rgba(0,0,0,0.02);
             border-radius: 8px;
             font-size: 0.85rem;
         }
@@ -679,17 +601,30 @@
         .file-name {
             flex: 1;
             color: var(--text-primary);
+            min-width: 0;
         }
 
         .file-status {
             font-size: 0.75rem;
             color: var(--symphony-green);
+            white-space: nowrap;
+            flex-shrink: 0;
+            text-align: right;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .file-status svg {
+            width: 12px;
+            height: 12px;
+            stroke: currentColor;
         }
 
         /* Classification UI */
         .classification-card {
-            background: rgba(255,255,255,0.02);
-            border: 1px solid var(--border-subtle);
+            background: rgba(0,0,0,0.02);
+            border: none;
             border-radius: 12px;
             padding: 1.25rem;
             margin-bottom: 1rem;
@@ -780,14 +715,14 @@
 
         .chat-bubble {
             padding: 0.75rem 1rem;
-            background: rgba(255,255,255,0.05);
+            background: rgba(0,0,0,0.03);
             border-radius: 12px;
             font-size: 0.85rem;
             line-height: 1.5;
         }
 
         .chat-message.user .chat-bubble {
-            background: rgba(107, 78, 230, 0.2);
+            background: rgba(107, 78, 230, 0.1);
         }
 
         .chat-input-area {
@@ -804,7 +739,7 @@
         .chat-input input {
             flex: 1;
             padding: 0.75rem 1rem;
-            background: rgba(255,255,255,0.05);
+            background: rgba(0,0,0,0.02);
             border: 1px solid var(--border-subtle);
             border-radius: 8px;
             color: var(--text-primary);
@@ -858,8 +793,8 @@
         .slide-thumb {
             width: 70px;
             height: 45px;
-            background: rgba(255,255,255,0.05);
-            border: 2px solid transparent;
+            background: rgba(0,0,0,0.03);
+            border: none;
             border-radius: 6px;
             cursor: pointer;
             transition: all 0.2s;
@@ -871,17 +806,16 @@
         }
 
         .slide-thumb.active {
-            border-color: var(--symphony-cyan);
             background: rgba(6, 182, 212, 0.1);
         }
 
         .slide-thumb:hover {
-            background: rgba(255,255,255,0.08);
+            background: rgba(0,0,0,0.05);
         }
 
         .current-slide {
-            background: linear-gradient(135deg, rgba(107, 78, 230, 0.1), rgba(6, 182, 212, 0.1));
-            border: 1px solid var(--border-subtle);
+            background: linear-gradient(135deg, rgba(107, 78, 230, 0.05), rgba(6, 182, 212, 0.05));
+            border: none;
             border-radius: 12px;
             padding: 1.5rem;
             display: flex;
@@ -889,7 +823,7 @@
         }
 
         .slide-title {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Roboto', sans-serif;
             font-size: 1.25rem;
             font-weight: 600;
             letter-spacing: -0.02em;
@@ -940,8 +874,8 @@
         .training-slide-thumb {
             width: 90px;
             height: 50px;
-            background: rgba(255,255,255,0.03);
-            border: 1px solid var(--border-subtle);
+            background: rgba(0,0,0,0.02);
+            border: none;
             border-radius: 6px;
             display: flex;
             align-items: center;
@@ -953,13 +887,12 @@
         }
 
         .training-slide-thumb.active {
-            border-color: var(--symphony-pink);
             background: rgba(236, 72, 153, 0.1);
         }
 
         .training-main {
-            background: rgba(255,255,255,0.02);
-            border: 1px solid var(--border-subtle);
+            background: rgba(0,0,0,0.02);
+            border: none;
             border-radius: 12px;
             padding: 1rem;
             display: flex;
@@ -968,7 +901,7 @@
 
         .training-slide-preview {
             flex: 1;
-            background: linear-gradient(135deg, rgba(236, 72, 153, 0.05), rgba(245, 158, 11, 0.05));
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.03), rgba(245, 158, 11, 0.03));
             border-radius: 8px;
             padding: 1rem;
             margin-bottom: 1rem;
@@ -976,7 +909,7 @@
         }
 
         .training-slide-preview h4 {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Roboto', sans-serif;
             font-size: 1rem;
             font-weight: 600;
             letter-spacing: -0.02em;
@@ -985,7 +918,7 @@
         }
 
         .training-transcript {
-            background: rgba(0,0,0,0.2);
+            background: rgba(0,0,0,0.03);
             border-radius: 8px;
             padding: 0.75rem;
             font-size: 0.8rem;
@@ -1016,6 +949,13 @@
             justify-content: center;
             font-size: 2.5rem;
             position: relative;
+            color: white;
+        }
+
+        .persona-avatar svg {
+            width: 40px;
+            height: 40px;
+            stroke: currentColor;
         }
 
         .persona-speaking {
@@ -1060,8 +1000,8 @@
         .voice-btn {
             width: 36px;
             height: 36px;
-            background: rgba(255,255,255,0.05);
-            border: 1px solid var(--border-subtle);
+            background: rgba(0,0,0,0.03);
+            border: none;
             border-radius: 8px;
             display: flex;
             align-items: center;
@@ -1071,7 +1011,7 @@
         }
 
         .voice-btn:hover {
-            background: rgba(255,255,255,0.1);
+            background: rgba(0,0,0,0.05);
         }
 
         .voice-btn.active {
@@ -1117,7 +1057,7 @@
             position: absolute;
             width: 54px;
             height: 54px;
-            background: var(--bg-card);
+            background: var(--bg-dark);
             border-radius: 50%;
         }
 
@@ -1130,7 +1070,7 @@
         }
 
         .score-summary h4 {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Roboto', sans-serif;
             font-size: 1rem;
             font-weight: 600;
             letter-spacing: -0.02em;
@@ -1150,7 +1090,8 @@
         }
 
         .score-category {
-            background: rgba(255,255,255,0.03);
+            background: rgba(0,0,0,0.02);
+            border: none;
             border-radius: 8px;
             padding: 0.75rem;
             text-align: center;
@@ -1176,7 +1117,7 @@
         }
 
         .score-feedback h5 {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Roboto', sans-serif;
             font-size: 0.8rem;
             font-weight: 600;
             letter-spacing: -0.01em;
@@ -1204,23 +1145,22 @@
             position: absolute;
             padding: 0.5rem 1rem;
             background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
+            border: none;
             border-radius: 8px;
             font-size: 0.75rem;
             white-space: nowrap;
             transition: all 0.3s ease;
             cursor: pointer;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
         }
 
         .graph-node:hover {
             transform: scale(1.05);
-            border-color: var(--symphony-purple);
             z-index: 10;
         }
 
         .graph-node.primary {
             background: linear-gradient(135deg, var(--symphony-purple), var(--symphony-purple-dark));
-            border-color: var(--symphony-purple);
             color: white;
         }
 
@@ -1247,7 +1187,7 @@
             transform: translateX(-50%);
             width: 600px;
             height: 600px;
-            background: radial-gradient(circle, rgba(107, 78, 230, 0.15) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(107, 78, 230, 0.04) 0%, transparent 70%);
             pointer-events: none;
         }
 
@@ -1257,7 +1197,7 @@
         }
 
         .cta-content h2 {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Roboto', sans-serif;
             font-size: 3rem;
             font-weight: 700;
             letter-spacing: -0.03em;
@@ -1305,7 +1245,7 @@
         }
 
         .btn-secondary:hover {
-            background: rgba(255,255,255,0.05);
+            background: rgba(0,0,0,0.03);
             border-color: var(--symphony-purple);
         }
 
@@ -1314,6 +1254,7 @@
             padding: 4rem 2rem;
             border-top: 1px solid var(--border-subtle);
             text-align: center;
+            opacity: 0.6;
         }
 
         footer p {
@@ -1336,13 +1277,14 @@
             }
 
             .phase-connector {
-                width: 2px;
-                height: 40px;
-                background: linear-gradient(180deg, var(--border-subtle), var(--symphony-purple), var(--border-subtle));
+                width: 24px;
+                height: 24px;
             }
 
             .phase-connector::after {
                 content: '↓';
+                color: #000000;
+                font-size: 1.5rem;
             }
 
             .training-interface {
@@ -1367,14 +1309,6 @@
         }
 
         @media (max-width: 768px) {
-            header {
-                padding: 1rem 1.5rem;
-            }
-
-            nav {
-                display: none;
-            }
-
             .hero h1 {
                 font-size: 2.5rem;
             }
@@ -1394,74 +1328,52 @@
     <div class="bg-gradient"></div>
     <div class="noise-overlay"></div>
 
-    <header>
-        <div class="header-content">
-            <a href="#" class="logo">
-                <div class="logo-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M9 18V5l12-2v13"/>
-                        <circle cx="6" cy="18" r="3"/>
-                        <circle cx="18" cy="16" r="3"/>
-                    </svg>
-                </div>
-                Symphony
-            </a>
-            <nav>
-                <a href="#overview">Overview</a>
-                <a href="#phase1">Phase 1</a>
-                <a href="#phase2">Phase 2</a>
-                <a href="#training">Training</a>
-            </nav>
-        </div>
-    </header>
 
     <main>
         <!-- Hero Section -->
         <section class="hero" id="overview">
-            <div class="hero-badge">End-to-End Workflow Demo</div>
-            <h1>From Content to <em>Confidence</em></h1>
+            <h1>Symphony</h1>
+            <h2 style="font-size: 1.5rem; font-weight: 400; color: var(--text-secondary); margin-bottom: 1.5rem; animation: fadeInUp 0.8s ease-out 0.15s both;">Turning content into confidence</h2>
             <p>See how Symphony transforms scattered sales collateral into practiced, pitch-perfect presentations through three integrated phases.</p>
             
-            <div class="workflow-overview">
-                <div class="workflow-phases">
-                    <div class="phase-card phase-1">
-                        <div class="phase-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                                <polyline points="14 2 14 8 20 8"/>
-                                <line x1="16" y1="13" x2="8" y2="13"/>
-                                <line x1="16" y1="17" x2="8" y2="17"/>
-                            </svg>
-                        </div>
-                        <h3>Phase 1</h3>
-                        <p>Context Library</p>
+            <div class="workflow-phases">
+                <div class="phase-card phase-1">
+                    <div class="phase-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                            <line x1="16" y1="13" x2="8" y2="13"/>
+                            <line x1="16" y1="17" x2="8" y2="17"/>
+                        </svg>
                     </div>
-                    
-                    <div class="phase-connector"></div>
-                    
-                    <div class="phase-card phase-2">
-                        <div class="phase-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
-                            </svg>
-                        </div>
-                        <h3>Phase 2</h3>
-                        <p>AI Sales Copilot</p>
+                    <h3>Phase 1</h3>
+                    <p>Context Library</p>
+                </div>
+                
+                <div class="phase-connector"></div>
+                
+                <div class="phase-card phase-2">
+                    <div class="phase-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                        </svg>
                     </div>
-                    
-                    <div class="phase-connector"></div>
-                    
-                    <div class="phase-card training">
-                        <div class="phase-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
-                                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
-                                <line x1="12" y1="19" x2="12" y2="22"/>
-                            </svg>
-                        </div>
-                        <h3>Training</h3>
-                        <p>Pitch Practice</p>
+                    <h3>Phase 2</h3>
+                    <p>AI Sales Copilot</p>
+                </div>
+                
+                <div class="phase-connector"></div>
+                
+                <div class="phase-card training">
+                    <div class="phase-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                            <line x1="12" y1="19" x2="12" y2="22"/>
+                        </svg>
                     </div>
+                    <h3>Training</h3>
+                    <p>Pitch Practice</p>
                 </div>
             </div>
         </section>
@@ -1475,22 +1387,45 @@
             
             <div class="scenario-cards">
                 <div class="scenario-card">
-                    <div class="scenario-card-icon">👤</div>
+                    <div class="scenario-card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </div>
                     <h4>Sarah Chen</h4>
                     <p>Account Executive at TechVantage, preparing for a discovery call with a regional bank prospect.</p>
                 </div>
                 <div class="scenario-card">
-                    <div class="scenario-card-icon">🏦</div>
+                    <div class="scenario-card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="3" y1="9" x2="21" y2="9"></line>
+                            <line x1="9" y1="21" x2="9" y2="9"></line>
+                        </svg>
+                    </div>
                     <h4>FinanceFirst Bank</h4>
                     <p>Regional bank with 2,500 employees struggling with legacy systems and manual loan processing.</p>
                 </div>
                 <div class="scenario-card">
-                    <div class="scenario-card-icon">🎯</div>
+                    <div class="scenario-card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <circle cx="12" cy="12" r="6"></circle>
+                            <circle cx="12" cy="12" r="2"></circle>
+                        </svg>
+                    </div>
                     <h4>The Meeting</h4>
                     <p>Discovery call with CFO David Morrison and CTO Jennifer Park to secure a pilot program.</p>
                 </div>
                 <div class="scenario-card">
-                    <div class="scenario-card-icon">⚠️</div>
+                    <div class="scenario-card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                            <line x1="12" y1="9" x2="12" y2="13"></line>
+                            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                        </svg>
+                    </div>
                     <h4>The Challenge</h4>
                     <p>Previous vendor (CompetitorX) failed after 18 months. Trust needs to be rebuilt.</p>
                 </div>
@@ -1572,17 +1507,32 @@
                                     <div class="file-item">
                                         <div class="file-icon xlsx">XLSX</div>
                                         <span class="file-name">TechVantage_ROI_Calculator_2026.xlsx</span>
-                                        <span class="file-status">✓ Uploaded</span>
+                                        <span class="file-status">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                                <polyline points="20 6 9 17 4 12"></polyline>
+                                            </svg>
+                                            Uploaded
+                                        </span>
                                     </div>
                                     <div class="file-item">
                                         <div class="file-icon pdf">PDF</div>
                                         <span class="file-name">FinServ_Case_Study_RegionalBank.pdf</span>
-                                        <span class="file-status">✓ Uploaded</span>
+                                        <span class="file-status">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                                <polyline points="20 6 9 17 4 12"></polyline>
+                                            </svg>
+                                            Uploaded
+                                        </span>
                                     </div>
                                     <div class="file-item">
                                         <div class="file-icon pptx">PPTX</div>
                                         <span class="file-name">Competitive_Battlecard_CompetitorX.pptx</span>
-                                        <span class="file-status">✓ Uploaded</span>
+                                        <span class="file-status">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                                <polyline points="20 6 9 17 4 12"></polyline>
+                                            </svg>
+                                            Uploaded
+                                        </span>
                                     </div>
                                 </div>
                             </div>
@@ -1731,11 +1681,41 @@
                                     <div class="graph-line" style="top: 180px; left: 320px; width: 80px; transform: rotate(-30deg);"></div>
                                     <div class="graph-line" style="top: 220px; left: 200px; width: 60px; transform: rotate(90deg);"></div>
                                     
-                                    <div class="graph-node primary" style="top: 50px; left: 150px;">📊 ROI Calculator</div>
-                                    <div class="graph-node" style="top: 130px; left: 50px;">📄 Case Study</div>
-                                    <div class="graph-node" style="top: 130px; left: 280px;">💰 Pricing Guide</div>
-                                    <div class="graph-node" style="top: 200px; left: 160px;">🔒 Security Whitepaper</div>
-                                    <div class="graph-node" style="top: 250px; left: 100px;">⚔️ Battlecard</div>
+                                    <div class="graph-node primary" style="top: 50px; left: 150px;">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width: 14px; height: 14px; display: inline-block; vertical-align: middle; margin-right: 4px;">
+                                            <line x1="18" y1="20" x2="18" y2="10"></line>
+                                            <line x1="12" y1="20" x2="12" y2="4"></line>
+                                            <line x1="6" y1="20" x2="6" y2="14"></line>
+                                        </svg>
+                                        ROI Calculator
+                                    </div>
+                                    <div class="graph-node" style="top: 130px; left: 50px;">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width: 14px; height: 14px; display: inline-block; vertical-align: middle; margin-right: 4px;">
+                                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                            <polyline points="14 2 14 8 20 8"></polyline>
+                                        </svg>
+                                        Case Study
+                                    </div>
+                                    <div class="graph-node" style="top: 130px; left: 280px;">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width: 14px; height: 14px; display: inline-block; vertical-align: middle; margin-right: 4px;">
+                                            <line x1="12" y1="1" x2="12" y2="23"></line>
+                                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                                        </svg>
+                                        Pricing Guide
+                                    </div>
+                                    <div class="graph-node" style="top: 200px; left: 160px;">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width: 14px; height: 14px; display: inline-block; vertical-align: middle; margin-right: 4px;">
+                                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                        </svg>
+                                        Security Whitepaper
+                                    </div>
+                                    <div class="graph-node" style="top: 250px; left: 100px;">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width: 14px; height: 14px; display: inline-block; vertical-align: middle; margin-right: 4px;">
+                                            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                                        </svg>
+                                        Battlecard
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -1900,7 +1880,14 @@
                                                 <li>Hidden costs and scope creep</li>
                                                 <li>Lack of banking-specific compliance features</li>
                                             </ul>
-                                            <p style="margin-top: 1rem; font-size: 0.75rem; color: var(--symphony-cyan);">💡 Speaker Note: This addresses CompetitorX's failure without naming them directly.</p>
+                                            <p style="margin-top: 1rem; font-size: 0.75rem; color: var(--symphony-cyan); display: flex; align-items: center; gap: 0.25rem;">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width: 12px; height: 12px; flex-shrink: 0;">
+                                                    <circle cx="12" cy="12" r="10"></circle>
+                                                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                                                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                                                </svg>
+                                                Speaker Note: This addresses CompetitorX's failure without naming them directly.
+                                            </p>
                                         </div>
                                     </div>
                                 </div>
@@ -1974,7 +1961,13 @@
                             <div class="mock-ui-content">
                                 <div class="classification-card">
                                     <div class="classification-header">
-                                        <div class="classification-title">👤 David Morrison — CFO</div>
+                                        <div class="classification-title" style="display: flex; align-items: center; gap: 0.5rem;">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width: 14px; height: 14px;">
+                                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                                <circle cx="12" cy="7" r="4"></circle>
+                                            </svg>
+                                            David Morrison — CFO
+                                        </div>
                                     </div>
                                     <div style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.6;">
                                         • Budget pressures - needs clear ROI<br>
@@ -1984,7 +1977,13 @@
                                 </div>
                                 <div class="classification-card">
                                     <div class="classification-header">
-                                        <div class="classification-title">👤 Jennifer Park — CTO</div>
+                                        <div class="classification-title" style="display: flex; align-items: center; gap: 0.5rem;">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width: 14px; height: 14px;">
+                                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                                <circle cx="12" cy="7" r="4"></circle>
+                                            </svg>
+                                            Jennifer Park — CTO
+                                        </div>
                                     </div>
                                     <div style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.6;">
                                         • Wants API-first architecture<br>
@@ -1994,7 +1993,14 @@
                                 </div>
                                 <div class="classification-card">
                                     <div class="classification-header">
-                                        <div class="classification-title">⚠️ Competitive Situation</div>
+                                        <div class="classification-title" style="display: flex; align-items: center; gap: 0.5rem;">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width: 14px; height: 14px;">
+                                                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                                                <line x1="12" y1="9" x2="12" y2="13"></line>
+                                                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                                            </svg>
+                                            Competitive Situation
+                                        </div>
                                     </div>
                                     <div style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.6;">
                                         CompetitorX: 14-month implementation (promised 6), $800K over budget, cancelled after 18 months
@@ -2076,7 +2082,10 @@
                                     </div>
                                     <div class="persona-panel">
                                         <div class="persona-avatar">
-                                            👤
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width: 40px; height: 40px;">
+                                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                                <circle cx="12" cy="7" r="4"></circle>
+                                            </svg>
                                             <div class="persona-speaking">
                                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                                     <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
@@ -2185,7 +2194,15 @@
                                         </div>
                                     </div>
                                     <div class="score-feedback">
-                                        <h5>💪 Key Strength</h5>
+                                        <h5 style="display: flex; align-items: center; gap: 0.5rem;">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width: 14px; height: 14px;">
+                                                <path d="M6 9H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-2"></path>
+                                                <path d="M6 1v8"></path>
+                                                <path d="M10 5h4"></path>
+                                                <path d="M14 1v8"></path>
+                                            </svg>
+                                            Key Strength
+                                        </h5>
                                         <p>Excellent pivot when David brought up CompetitorX. You acknowledged the concern directly and offered specific proof points.</p>
                                     </div>
                                 </div>
