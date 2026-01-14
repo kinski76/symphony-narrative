@@ -1,0 +1,2258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Symphony - End-to-End Workflow</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --symphony-purple: #6B4EE6;
+            --symphony-purple-dark: #5038C0;
+            --symphony-blue: #3B82F6;
+            --symphony-cyan: #06B6D4;
+            --symphony-green: #10B981;
+            --symphony-orange: #F59E0B;
+            --symphony-pink: #EC4899;
+            --bg-dark: #1A1B23;
+            --bg-card: #252730;
+            --bg-card-hover: #2E2F3A;
+            --text-primary: #F1F5F9;
+            --text-secondary: #CBD5E1;
+            --text-muted: #94A3B8;
+            --border-subtle: rgba(255,255,255,0.12);
+            --border-glow: rgba(107, 78, 230, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Inter', sans-serif;
+            letter-spacing: -0.02em;
+            font-weight: 600;
+        }
+
+        h1 {
+            letter-spacing: -0.03em;
+            font-weight: 700;
+        }
+
+        h2 {
+            letter-spacing: -0.03em;
+            font-weight: 700;
+        }
+
+        /* Animated Background */
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse 80% 50% at 20% 20%, rgba(107, 78, 230, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse 60% 40% at 80% 80%, rgba(6, 182, 212, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse 40% 30% at 50% 50%, rgba(236, 72, 153, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .noise-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.02;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 1.5rem 3rem;
+            background: rgba(26, 27, 35, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--symphony-purple), var(--symphony-cyan));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        nav {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--text-primary);
+        }
+
+        /* Main Content */
+        main {
+            position: relative;
+            z-index: 2;
+            padding-top: 100px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 4rem 2rem;
+            position: relative;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: rgba(107, 78, 230, 0.15);
+            border: 1px solid rgba(107, 78, 230, 0.3);
+            border-radius: 100px;
+            font-size: 0.85rem;
+            color: var(--symphony-purple);
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero-badge::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--symphony-purple);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        .hero h1 {
+            font-family: 'Inter', sans-serif;
+            font-size: clamp(3rem, 8vw, 5.5rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            max-width: 900px;
+            animation: fadeInUp 0.8s ease-out 0.1s both;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            background: linear-gradient(135deg, var(--symphony-purple), var(--symphony-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin-bottom: 3rem;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Workflow Overview Graphic */
+        .workflow-overview {
+            width: 100%;
+            max-width: 1000px;
+            margin: 3rem auto;
+            padding: 3rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 24px;
+            animation: fadeInUp 0.8s ease-out 0.3s both;
+        }
+
+        .workflow-phases {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .phase-card {
+            flex: 1;
+            min-width: 200px;
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .phase-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--border-glow);
+            box-shadow: 0 20px 40px -20px rgba(107, 78, 230, 0.3);
+        }
+
+        .phase-card.phase-1:hover { border-color: rgba(107, 78, 230, 0.5); }
+        .phase-card.phase-2:hover { border-color: rgba(6, 182, 212, 0.5); }
+        .phase-card.training:hover { border-color: rgba(236, 72, 153, 0.5); }
+
+        .phase-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 1rem;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .phase-1 .phase-icon { background: linear-gradient(135deg, var(--symphony-purple), var(--symphony-purple-dark)); }
+        .phase-2 .phase-icon { background: linear-gradient(135deg, var(--symphony-blue), var(--symphony-cyan)); }
+        .training .phase-icon { background: linear-gradient(135deg, var(--symphony-pink), var(--symphony-orange)); }
+
+        .phase-icon svg {
+            width: 32px;
+            height: 32px;
+            color: white;
+        }
+
+        .phase-card h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        .phase-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .phase-connector {
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--border-subtle), var(--symphony-purple), var(--border-subtle));
+            position: relative;
+        }
+
+        .phase-connector::after {
+            content: '→';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--symphony-purple);
+            font-size: 1.2rem;
+        }
+
+        /* Scenario Section */
+        .scenario-section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .scenario-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .scenario-header h2 {
+            font-family: 'Inter', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 1rem;
+        }
+
+        .scenario-header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .scenario-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .scenario-card {
+            padding: 2rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .scenario-card:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-glow);
+        }
+
+        .scenario-card-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(107, 78, 230, 0.15);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .scenario-card h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .scenario-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* Phase Sections */
+        .phase-section {
+            padding: 8rem 2rem;
+            position: relative;
+        }
+
+        .phase-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border-subtle), transparent);
+        }
+
+        .phase-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .phase-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .phase-number {
+            font-family: 'Inter', sans-serif;
+            font-size: 5rem;
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            line-height: 1;
+            background: linear-gradient(135deg, var(--symphony-purple), var(--symphony-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            opacity: 0.3;
+        }
+
+        .phase-section.phase-2-section .phase-number {
+            background: linear-gradient(135deg, var(--symphony-blue), var(--symphony-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .phase-section.training-section .phase-number {
+            background: linear-gradient(135deg, var(--symphony-pink), var(--symphony-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .phase-header-text h2 {
+            font-family: 'Inter', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 0.5rem;
+        }
+
+        .phase-header-text p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        /* Step Cards */
+        .step-grid {
+            display: grid;
+            gap: 3rem;
+        }
+
+        .step-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            padding: 3rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .step-card:hover {
+            border-color: var(--border-glow);
+        }
+
+        .step-card.reverse {
+            direction: rtl;
+        }
+
+        .step-card.reverse > * {
+            direction: ltr;
+        }
+
+        .step-info {
+            padding: 1rem;
+        }
+
+        .step-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 0.8rem;
+            background: rgba(107, 78, 230, 0.15);
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--symphony-purple);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+        }
+
+        .phase-2-section .step-badge {
+            background: rgba(6, 182, 212, 0.15);
+            color: var(--symphony-cyan);
+        }
+
+        .training-section .step-badge {
+            background: rgba(236, 72, 153, 0.15);
+            color: var(--symphony-pink);
+        }
+
+        .step-info h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+        }
+
+        .step-info p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .step-features {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .step-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .step-feature-icon {
+            width: 24px;
+            height: 24px;
+            background: rgba(16, 185, 129, 0.15);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .step-feature-icon svg {
+            width: 14px;
+            height: 14px;
+            color: var(--symphony-green);
+        }
+
+        /* Mock UI Components */
+        .mock-ui {
+            background: #1E1F28;
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.3);
+        }
+
+        .mock-ui-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1rem;
+            background: rgba(255,255,255,0.03);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .mock-ui-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .mock-ui-dot.red { background: #FF5F56; }
+        .mock-ui-dot.yellow { background: #FFBD2E; }
+        .mock-ui-dot.green { background: #27CA40; }
+
+        .mock-ui-title {
+            flex: 1;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .mock-ui-content {
+            padding: 1.5rem;
+            min-height: 300px;
+        }
+
+        /* Upload UI */
+        .upload-zone {
+            border: 2px dashed var(--border-subtle);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .upload-zone:hover {
+            border-color: var(--symphony-purple);
+            background: rgba(107, 78, 230, 0.05);
+        }
+
+        .upload-icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 1rem;
+            background: rgba(107, 78, 230, 0.15);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .upload-icon svg {
+            width: 24px;
+            height: 24px;
+            color: var(--symphony-purple);
+        }
+
+        .upload-zone p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .file-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .file-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            background: rgba(255,255,255,0.03);
+            border-radius: 8px;
+            font-size: 0.85rem;
+        }
+
+        .file-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--symphony-purple);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        .file-icon.xlsx { background: var(--symphony-green); }
+        .file-icon.pdf { background: #DC2626; }
+        .file-icon.pptx { background: var(--symphony-orange); }
+
+        .file-name {
+            flex: 1;
+            color: var(--text-primary);
+        }
+
+        .file-status {
+            font-size: 0.75rem;
+            color: var(--symphony-green);
+        }
+
+        /* Classification UI */
+        .classification-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .classification-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .classification-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .confidence-badge {
+            padding: 0.25rem 0.5rem;
+            background: rgba(16, 185, 129, 0.15);
+            border-radius: 4px;
+            font-size: 0.7rem;
+            color: var(--symphony-green);
+        }
+
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            padding: 0.35rem 0.75rem;
+            background: rgba(107, 78, 230, 0.15);
+            border-radius: 6px;
+            font-size: 0.75rem;
+            color: var(--symphony-purple);
+        }
+
+        .tag.active {
+            background: var(--symphony-purple);
+            color: white;
+        }
+
+        /* Chat UI */
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: 350px;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .chat-message {
+            display: flex;
+            gap: 0.75rem;
+            max-width: 90%;
+        }
+
+        .chat-message.user {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .chat-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: var(--symphony-purple);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .chat-message.user .chat-avatar {
+            background: var(--symphony-cyan);
+        }
+
+        .chat-bubble {
+            padding: 0.75rem 1rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        .chat-message.user .chat-bubble {
+            background: rgba(107, 78, 230, 0.2);
+        }
+
+        .chat-input-area {
+            padding: 1rem;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .chat-input {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .chat-input input:focus {
+            border-color: var(--symphony-purple);
+        }
+
+        .chat-send-btn {
+            width: 40px;
+            height: 40px;
+            background: var(--symphony-purple);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .chat-send-btn:hover {
+            background: var(--symphony-purple-dark);
+        }
+
+        .chat-send-btn svg {
+            width: 18px;
+            height: 18px;
+            color: white;
+        }
+
+        /* Deck Preview UI */
+        .deck-preview {
+            display: grid;
+            grid-template-columns: 80px 1fr;
+            gap: 1rem;
+            height: 350px;
+        }
+
+        .slide-thumbnails {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+
+        .slide-thumb {
+            width: 70px;
+            height: 45px;
+            background: rgba(255,255,255,0.05);
+            border: 2px solid transparent;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.65rem;
+            color: var(--text-muted);
+        }
+
+        .slide-thumb.active {
+            border-color: var(--symphony-cyan);
+            background: rgba(6, 182, 212, 0.1);
+        }
+
+        .slide-thumb:hover {
+            background: rgba(255,255,255,0.08);
+        }
+
+        .current-slide {
+            background: linear-gradient(135deg, rgba(107, 78, 230, 0.1), rgba(6, 182, 212, 0.1));
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .slide-title {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+            color: var(--symphony-cyan);
+        }
+
+        .slide-content {
+            flex: 1;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .slide-content ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .slide-content li {
+            padding-left: 1.5rem;
+            position: relative;
+            margin-bottom: 0.5rem;
+        }
+
+        .slide-content li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--symphony-purple);
+        }
+
+        /* Training UI */
+        .training-interface {
+            display: grid;
+            grid-template-columns: 100px 1fr 140px;
+            gap: 1rem;
+            height: 350px;
+        }
+
+        .training-slides {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            overflow-y: auto;
+        }
+
+        .training-slide-thumb {
+            width: 90px;
+            height: 50px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border-subtle);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .training-slide-thumb.active {
+            border-color: var(--symphony-pink);
+            background: rgba(236, 72, 153, 0.1);
+        }
+
+        .training-main {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .training-slide-preview {
+            flex: 1;
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.05), rgba(245, 158, 11, 0.05));
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.85rem;
+        }
+
+        .training-slide-preview h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.75rem;
+            color: var(--symphony-pink);
+        }
+
+        .training-transcript {
+            background: rgba(0,0,0,0.2);
+            border-radius: 8px;
+            padding: 0.75rem;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            max-height: 100px;
+            overflow-y: auto;
+        }
+
+        .training-transcript .speaker {
+            font-weight: 600;
+            color: var(--symphony-orange);
+        }
+
+        .persona-panel {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .persona-avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--symphony-pink), var(--symphony-orange));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            position: relative;
+        }
+
+        .persona-speaking {
+            position: absolute;
+            bottom: -5px;
+            right: -5px;
+            width: 24px;
+            height: 24px;
+            background: var(--symphony-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulse 1.5s infinite;
+        }
+
+        .persona-speaking svg {
+            width: 14px;
+            height: 14px;
+            color: white;
+        }
+
+        .persona-info {
+            text-align: center;
+        }
+
+        .persona-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .persona-role {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .voice-controls {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .voice-btn {
+            width: 36px;
+            height: 36px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .voice-btn:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .voice-btn.active {
+            background: var(--symphony-pink);
+            border-color: var(--symphony-pink);
+        }
+
+        .voice-btn svg {
+            width: 16px;
+            height: 16px;
+            color: var(--text-secondary);
+        }
+
+        .voice-btn.active svg {
+            color: white;
+        }
+
+        /* Scorecard UI */
+        .scorecard {
+            padding: 0.5rem;
+        }
+
+        .score-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .score-circle {
+            width: 70px;
+            height: 70px;
+            background: conic-gradient(var(--symphony-green) 0% 78%, rgba(255,255,255,0.1) 78% 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .score-circle::before {
+            content: '';
+            position: absolute;
+            width: 54px;
+            height: 54px;
+            background: var(--bg-card);
+            border-radius: 50%;
+        }
+
+        .score-value {
+            position: relative;
+            z-index: 1;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--symphony-green);
+        }
+
+        .score-summary h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.25rem;
+        }
+
+        .score-summary p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .score-categories {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .score-category {
+            background: rgba(255,255,255,0.03);
+            border-radius: 8px;
+            padding: 0.75rem;
+            text-align: center;
+        }
+
+        .score-category-label {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-bottom: 0.25rem;
+        }
+
+        .score-category-grade {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--symphony-green);
+        }
+
+        .score-feedback {
+            background: rgba(16, 185, 129, 0.1);
+            border-left: 3px solid var(--symphony-green);
+            border-radius: 0 8px 8px 0;
+            padding: 0.75rem 1rem;
+        }
+
+        .score-feedback h5 {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: var(--symphony-green);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .score-feedback p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* Knowledge Graph */
+        .knowledge-graph {
+            height: 300px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .graph-node {
+            position: absolute;
+            padding: 0.5rem 1rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            font-size: 0.75rem;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .graph-node:hover {
+            transform: scale(1.05);
+            border-color: var(--symphony-purple);
+            z-index: 10;
+        }
+
+        .graph-node.primary {
+            background: linear-gradient(135deg, var(--symphony-purple), var(--symphony-purple-dark));
+            border-color: var(--symphony-purple);
+            color: white;
+        }
+
+        .graph-line {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, var(--symphony-purple), var(--symphony-cyan));
+            transform-origin: left center;
+            opacity: 0.4;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 8rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(107, 78, 230, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-content h2 {
+            font-family: 'Inter', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 1rem;
+        }
+
+        .cta-content p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--symphony-purple), var(--symphony-purple-dark));
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px -10px rgba(107, 78, 230, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.05);
+            border-color: var(--symphony-purple);
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 2rem;
+            border-top: 1px solid var(--border-subtle);
+            text-align: center;
+        }
+
+        footer p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .step-card {
+                grid-template-columns: 1fr;
+            }
+            
+            .step-card.reverse {
+                direction: ltr;
+            }
+
+            .workflow-phases {
+                flex-direction: column;
+            }
+
+            .phase-connector {
+                width: 2px;
+                height: 40px;
+                background: linear-gradient(180deg, var(--border-subtle), var(--symphony-purple), var(--border-subtle));
+            }
+
+            .phase-connector::after {
+                content: '↓';
+            }
+
+            .training-interface {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto 1fr auto;
+            }
+
+            .training-slides {
+                flex-direction: row;
+                overflow-x: auto;
+            }
+
+            .deck-preview {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto 1fr;
+            }
+
+            .slide-thumbnails {
+                flex-direction: row;
+                overflow-x: auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem 1.5rem;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .phase-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .score-categories {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+    <div class="noise-overlay"></div>
+
+    <header>
+        <div class="header-content">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 18V5l12-2v13"/>
+                        <circle cx="6" cy="18" r="3"/>
+                        <circle cx="18" cy="16" r="3"/>
+                    </svg>
+                </div>
+                Symphony
+            </a>
+            <nav>
+                <a href="#overview">Overview</a>
+                <a href="#phase1">Phase 1</a>
+                <a href="#phase2">Phase 2</a>
+                <a href="#training">Training</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="overview">
+            <div class="hero-badge">End-to-End Workflow Demo</div>
+            <h1>From Content to <em>Confidence</em></h1>
+            <p>See how Symphony transforms scattered sales collateral into practiced, pitch-perfect presentations through three integrated phases.</p>
+            
+            <div class="workflow-overview">
+                <div class="workflow-phases">
+                    <div class="phase-card phase-1">
+                        <div class="phase-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14 2 14 8 20 8"/>
+                                <line x1="16" y1="13" x2="8" y2="13"/>
+                                <line x1="16" y1="17" x2="8" y2="17"/>
+                            </svg>
+                        </div>
+                        <h3>Phase 1</h3>
+                        <p>Context Library</p>
+                    </div>
+                    
+                    <div class="phase-connector"></div>
+                    
+                    <div class="phase-card phase-2">
+                        <div class="phase-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                            </svg>
+                        </div>
+                        <h3>Phase 2</h3>
+                        <p>AI Sales Copilot</p>
+                    </div>
+                    
+                    <div class="phase-connector"></div>
+                    
+                    <div class="phase-card training">
+                        <div class="phase-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                                <line x1="12" y1="19" x2="12" y2="22"/>
+                            </svg>
+                        </div>
+                        <h3>Training</h3>
+                        <p>Pitch Practice</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Scenario Section -->
+        <section class="scenario-section">
+            <div class="scenario-header">
+                <h2>The Scenario</h2>
+                <p>Follow Sarah Chen as she prepares for a critical meeting with FinanceFirst Bank</p>
+            </div>
+            
+            <div class="scenario-cards">
+                <div class="scenario-card">
+                    <div class="scenario-card-icon">👤</div>
+                    <h4>Sarah Chen</h4>
+                    <p>Account Executive at TechVantage, preparing for a discovery call with a regional bank prospect.</p>
+                </div>
+                <div class="scenario-card">
+                    <div class="scenario-card-icon">🏦</div>
+                    <h4>FinanceFirst Bank</h4>
+                    <p>Regional bank with 2,500 employees struggling with legacy systems and manual loan processing.</p>
+                </div>
+                <div class="scenario-card">
+                    <div class="scenario-card-icon">🎯</div>
+                    <h4>The Meeting</h4>
+                    <p>Discovery call with CFO David Morrison and CTO Jennifer Park to secure a pilot program.</p>
+                </div>
+                <div class="scenario-card">
+                    <div class="scenario-card-icon">⚠️</div>
+                    <h4>The Challenge</h4>
+                    <p>Previous vendor (CompetitorX) failed after 18 months. Trust needs to be rebuilt.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Phase 1 Section -->
+        <section class="phase-section" id="phase1">
+            <div class="phase-content">
+                <div class="phase-header">
+                    <div class="phase-number">01</div>
+                    <div class="phase-header-text">
+                        <h2>Context Library Foundation</h2>
+                        <p>Marcus uploads and classifies sales collateral into a structured knowledge base</p>
+                    </div>
+                </div>
+
+                <div class="step-grid">
+                    <!-- Step 1.1: Document Upload -->
+                    <div class="step-card">
+                        <div class="step-info">
+                            <div class="step-badge">Step 1.1</div>
+                            <h3>Document Upload</h3>
+                            <p>Marcus receives new sales collateral from marketing and uploads it to Symphony. The system accepts PDFs, PowerPoints, Excel files, and Word documents.</p>
+                            <div class="step-features">
+                                <div class="step-feature">
+                                    <div class="step-feature-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="20 6 9 17 4 12"/>
+                                        </svg>
+                                    </div>
+                                    <span>ROI Calculator (Excel)</span>
+                                </div>
+                                <div class="step-feature">
+                                    <div class="step-feature-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="20 6 9 17 4 12"/>
+                                        </svg>
+                                    </div>
+                                    <span>Case Study - Regional Bank (PDF)</span>
+                                </div>
+                                <div class="step-feature">
+                                    <div class="step-feature-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="20 6 9 17 4 12"/>
+                                        </svg>
+                                    </div>
+                                    <span>Competitive Battlecard (PPTX)</span>
+                                </div>
+                                <div class="step-feature">
+                                    <div class="step-feature-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="20 6 9 17 4 12"/>
+                                        </svg>
+                                    </div>
+                                    <span>Enterprise Pricing Guide (PDF)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mock-ui">
+                            <div class="mock-ui-header">
+                                <div class="mock-ui-dot red"></div>
+                                <div class="mock-ui-dot yellow"></div>
+                                <div class="mock-ui-dot green"></div>
+                                <div class="mock-ui-title">Symphony — Librarian Workbench</div>
+                            </div>
+                            <div class="mock-ui-content">
+                                <div class="upload-zone">
+                                    <div class="upload-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                            <polyline points="17 8 12 3 7 8"/>
+                                            <line x1="12" y1="3" x2="12" y2="15"/>
+                                        </svg>
+                                    </div>
+                                    <p>Drag files here or click to browse</p>
+                                </div>
+                                <div class="file-list">
+                                    <div class="file-item">
+                                        <div class="file-icon xlsx">XLSX</div>
+                                        <span class="file-name">TechVantage_ROI_Calculator_2026.xlsx</span>
+                                        <span class="file-status">✓ Uploaded</span>
+                                    </div>
+                                    <div class="file-item">
+                                        <div class="file-icon pdf">PDF</div>
+                                        <span class="file-name">FinServ_Case_Study_RegionalBank.pdf</span>
+                                        <span class="file-status">✓ Uploaded</span>
+                                    </div>
+                                    <div class="file-item">
+                                        <div class="file-icon pptx">PPTX</div>
+                                        <span class="file-name">Competitive_Battlecard_CompetitorX.pptx</span>
+                                        <span class="file-status">✓ Uploaded</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 1.2: AI Classification -->
+                    <div class="step-card reverse">
+                        <div class="step-info">
+                            <div class="step-badge">Step 1.2</div>
+                            <h3>AI-Powered Classification</h3>
+                            <p>Symphony automatically analyzes each document, extracts key propositions, and suggests workspace and category assignments with confidence scores.</p>
+                            <div class="step-features">
+                                <div class="step-feature">
+                                    <div class="step-feature-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="20 6 9 17 4 12"/>
+                                        </svg>
+                                    </div>
+                                    <span>Automatic workspace assignment</span>
+                                </div>
+                                <div class="step-feature">
+                                    <div class="step-feature-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="20 6 9 17 4 12"/>
+                                        </svg>
+                                    </div>
+                                    <span>Category tagging with confidence</span>
+                                </div>
+                                <div class="step-feature">
+                                    <div class="step-feature-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="20 6 9 17 4 12"/>
+                                        </svg>
+                                    </div>
+                                    <span>Proposition extraction (47 facts)</span>
+                                </div>
+                                <div class="step-feature">
+                                    <div class="step-feature-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="20 6 9 17 4 12"/>
+                                        </svg>
+                                    </div>
+                                    <span>Human-in-the-loop verification</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mock-ui">
+                            <div class="mock-ui-header">
+                                <div class="mock-ui-dot red"></div>
+                                <div class="mock-ui-dot yellow"></div>
+                                <div class="mock-ui-dot green"></div>
+                                <div class="mock-ui-title">AI Classification Suggestion</div>
+                            </div>
+                            <div class="mock-ui-content">
+                                <div class="classification-card">
+                                    <div class="classification-header">
+                                        <div class="classification-title">Workspace Assignment</div>
+                                        <div class="confidence-badge">92% confidence</div>
+                                    </div>
+                                    <div class="tag-list">
+                                        <span class="tag active">🌐 Global</span>
+                                        <span class="tag">👥 Enterprise Team</span>
+                                        <span class="tag active">🏭 Financial Services</span>
+                                    </div>
+                                </div>
+                                <div class="classification-card">
+                                    <div class="classification-header">
+                                        <div class="classification-title">Category Tags</div>
+                                        <div class="confidence-badge">95% confidence</div>
+                                    </div>
+                                    <div class="tag-list">
+                                        <span class="tag active">Pricing & Packaging</span>
+                                        <span class="tag active">ROI & Business Value</span>
+                                        <span class="tag">Case Studies</span>
+                                    </div>
+                                </div>
+                                <div class="classification-card">
+                                    <div class="classification-header">
+                                        <div class="classification-title">Extracted Propositions</div>
+                                        <div class="confidence-badge">47 found</div>
+                                    </div>
+                                    <div style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.6;">
+                                        • Average implementation: 6-8 weeks<br>
+                                        • ROI payback: 8-12 months<br>
+                                        • Cost savings: 35-45% reduction
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 1.3: Knowledge Graph -->
+                    <div class="step-card">
+                        <div class="step-info">
+                            <div class="step-badge">Step 1.3</div>
+                            <h3>Knowledge Graph Mapping</h3>
+                            <p>Symphony builds relationships between content pieces, detecting conflicts, dependencies, and derivations to create an interconnected knowledge base.</p>
+                            <div class="step-features">
+                                <div class="step-feature">
+                                    <div class="step-feature-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="20 6 9 17 4 12"/>
+                                        </svg>
+                                    </div>
+                                    <span>Content lineage tracking</span>
+                                </div>
+                                <div class="step-feature">
+                                    <div class="step-feature-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="20 6 9 17 4 12"/>
+                                        </svg>
+                                    </div>
+                                    <span>Automatic conflict detection</span>
+                                </div>
+                                <div class="step-feature">
+                                    <div class="step-feature-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="20 6 9 17 4 12"/>
+                                        </svg>
+                                    </div>
+                                    <span>Dependency mapping</span>
+                                </div>
+                                <div class="step-feature">
+                                    <div class="step-feature-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="20 6 9 17 4 12"/>
+                                        </svg>
+                                    </div>
+                                    <span>Canonical source identification</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mock-ui">
+                            <div class="mock-ui-header">
+                                <div class="mock-ui-dot red"></div>
+                                <div class="mock-ui-dot yellow"></div>
+                                <div class="mock-ui-dot green"></div>
+                                <div class="mock-ui-title">Knowledge Graph</div>
+                            </div>
+                            <div class="mock-ui-content">
+                                <div class="knowledge-graph">
+                                    <div class="graph-line" style="top: 80px; left: 200px; width: 120px; transform: rotate(30deg);"></div>
+                                    <div class="graph-line" style="top: 80px; left: 200px; width: 150px; transform: rotate(-20deg);"></div>
+                                    <div class="graph-line" style="top: 180px; left: 120px; width: 100px; transform: rotate(45deg);"></div>
+                                    <div class="graph-line" style="top: 180px; left: 320px; width: 80px; transform: rotate(-30deg);"></div>
+                                    <div class="graph-line" style="top: 220px; left: 200px; width: 60px; transform: rotate(90deg);"></div>
+                                    
+                                    <div class="graph-node primary" style="top: 50px; left: 150px;">📊 ROI Calculator</div>
+                                    <div class="graph-node" style="top: 130px; left: 50px;">📄 Case Study</div>
+                                    <div class="graph-node" style="top: 130px; left: 280px;">💰 Pricing Guide</div>
+                                    <div class="graph-node" style="top: 200px; left: 160px;">🔒 Security Whitepaper</div>
+                                    <div class="graph-node" style="top: 250px; left: 100px;">⚔️ Battlecard</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Phase 2 Section -->
+        <section class="phase-section phase-2-section" id="phase2">
+            <div class="phase-content">
+                <div class="phase-header">
+                    <div class="phase-number">02</div>
+                    <div class="phase-header-text">
+                        <h2>AI-Powered Sales Copilot</h2>
+                        <p>Sarah generates a customized pitch deck using natural language requests</p>
+                    </div>
+                </div>
+
+                <div class="step-grid">
+                    <!-- Step 2.1: Content Request -->
+                    <div class="step-card">
+                        <div class="step-info">
+                            <div class="step-badge">Step 2.1</div>
+                            <h3>Natural Language Request</h3>
+                            <p>Sarah uses the Context Chat to request a customized pitch deck, providing details about the prospect, attendees, and key concerns to address.</p>
+                            <div class="step-features">
+                                <div class="step-feature">
+                                    <div class="step-feature-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="20 6 9 17 4 12"/>
+                                        </svg>
+                                    </div>
+                                    <span>Persona filtering (CFO, CTO)</span>
+                                </div>
+                                <div class="step-feature">
+                                    <div class="step-feature-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="20 6 9 17 4 12"/>
+                                        </svg>
+                                    </div>
+                                    <span>Industry context (Financial Services)</span>
+                                </div>
+                                <div class="step-feature">
+                                    <div class="step-feature-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="20 6 9 17 4 12"/>
+                                        </svg>
+                                    </div>
+                                    <span>Competitive intelligence included</span>
+                                </div>
+                                <div class="step-feature">
+                                    <div class="step-feature-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="20 6 9 17 4 12"/>
+                                        </svg>
+                                    </div>
+                                    <span>ROI focus for CFO</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mock-ui">
+                            <div class="mock-ui-header">
+                                <div class="mock-ui-dot red"></div>
+                                <div class="mock-ui-dot yellow"></div>
+                                <div class="mock-ui-dot green"></div>
+                                <div class="mock-ui-title">Context Chat</div>
+                            </div>
+                            <div class="mock-ui-content" style="padding: 0;">
+                                <div class="chat-container">
+                                    <div class="chat-messages">
+                                        <div class="chat-message user">
+                                            <div class="chat-avatar">SC</div>
+                                            <div class="chat-bubble">Please generate a pitch deck for my meeting with FinanceFirst Bank. They're a regional bank with 2,500 employees. I'll be presenting to their CFO David Morrison and CTO Jennifer Park. They had a failed implementation with CompetitorX last year...</div>
+                                        </div>
+                                        <div class="chat-message">
+                                            <div class="chat-avatar">S</div>
+                                            <div class="chat-bubble">I'll create a customized 13-slide deck focused on ROI for David and technical architecture for Jennifer. I'll address the CompetitorX failure indirectly and include the MidWest Regional Bank case study...</div>
+                                        </div>
+                                    </div>
+                                    <div class="chat-input-area">
+                                        <div class="chat-input">
+                                            <input type="text" placeholder="Ask Symphony anything...">
+                                            <button class="chat-send-btn">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <line x1="22" y1="2" x2="11" y2="13"/>
+                                                    <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2.2: Deck Generated -->
+                    <div class="step-card reverse">
+                        <div class="step-info">
+                            <div class="step-badge">Step 2.2</div>
+                            <h3>Pitch Deck Generated</h3>
+                            <p>Symphony generates a complete 13-slide deck directly to the canvas, with each slide customized for the meeting context and backed by Phase 1 evidence.</p>
+                            <div class="step-features">
+                                <div class="step-feature">
+                                    <div class="step-feature-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="20 6 9 17 4 12"/>
+                                        </svg>
+                                    </div>
+                                    <span>13 slides with speaker notes</span>
+                                </div>
+                                <div class="step-feature">
+                                    <div class="step-feature-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="20 6 9 17 4 12"/>
+                                        </svg>
+                                    </div>
+                                    <span>Custom ROI projection included</span>
+                                </div>
+                                <div class="step-feature">
+                                    <div class="step-feature-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="20 6 9 17 4 12"/>
+                                        </svg>
+                                    </div>
+                                    <span>Competitive positioning (indirect)</span>
+                                </div>
+                                <div class="step-feature">
+                                    <div class="step-feature-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="20 6 9 17 4 12"/>
+                                        </svg>
+                                    </div>
+                                    <span>Evidence citations for all claims</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mock-ui">
+                            <div class="mock-ui-header">
+                                <div class="mock-ui-dot red"></div>
+                                <div class="mock-ui-dot yellow"></div>
+                                <div class="mock-ui-dot green"></div>
+                                <div class="mock-ui-title">Pitch Deck Preview</div>
+                            </div>
+                            <div class="mock-ui-content">
+                                <div class="deck-preview">
+                                    <div class="slide-thumbnails">
+                                        <div class="slide-thumb">1</div>
+                                        <div class="slide-thumb">2</div>
+                                        <div class="slide-thumb active">3</div>
+                                        <div class="slide-thumb">4</div>
+                                        <div class="slide-thumb">5</div>
+                                        <div class="slide-thumb">6</div>
+                                        <div class="slide-thumb">7</div>
+                                    </div>
+                                    <div class="current-slide">
+                                        <div class="slide-title">Why Previous Solutions Failed</div>
+                                        <div class="slide-content">
+                                            <ul>
+                                                <li>Rigid architecture that doesn't integrate</li>
+                                                <li>Lengthy implementation timelines (12+ months)</li>
+                                                <li>Hidden costs and scope creep</li>
+                                                <li>Lack of banking-specific compliance features</li>
+                                            </ul>
+                                            <p style="margin-top: 1rem; font-size: 0.75rem; color: var(--symphony-cyan);">💡 Speaker Note: This addresses CompetitorX's failure without naming them directly.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Training Section -->
+        <section class="phase-section training-section" id="training">
+            <div class="phase-content">
+                <div class="phase-header">
+                    <div class="phase-number">03</div>
+                    <div class="phase-header-text">
+                        <h2>AI-Powered Pitch Practice</h2>
+                        <p>Sarah practices her pitch with AI buyer personas customized to her actual meeting</p>
+                    </div>
+                </div>
+
+                <div class="step-grid">
+                    <!-- Step 3.1: Meeting Context -->
+                    <div class="step-card">
+                        <div class="step-info">
+                            <div class="step-badge">Step 3.1</div>
+                            <h3>Meeting Context Input</h3>
+                            <p>Before practicing, Sarah adds specific context about her upcoming meeting—attendees, their concerns, competitive situation, and deal details. This makes AI personas behave like her actual buyers.</p>
+                            <div class="step-features">
+                                <div class="step-feature">
+                                    <div class="step-feature-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="20 6 9 17 4 12"/>
+                                        </svg>
+                                    </div>
+                                    <span>Attendee profiles with concerns</span>
+                                </div>
+                                <div class="step-feature">
+                                    <div class="step-feature-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="20 6 9 17 4 12"/>
+                                        </svg>
+                                    </div>
+                                    <span>CompetitorX failure context</span>
+                                </div>
+                                <div class="step-feature">
+                                    <div class="step-feature-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="20 6 9 17 4 12"/>
+                                        </svg>
+                                    </div>
+                                    <span>Deal size and timeline pressure</span>
+                                </div>
+                                <div class="step-feature">
+                                    <div class="step-feature-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="20 6 9 17 4 12"/>
+                                        </svg>
+                                    </div>
+                                    <span>Practice focus areas selected</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mock-ui">
+                            <div class="mock-ui-header">
+                                <div class="mock-ui-dot red"></div>
+                                <div class="mock-ui-dot yellow"></div>
+                                <div class="mock-ui-dot green"></div>
+                                <div class="mock-ui-title">Meeting Context</div>
+                            </div>
+                            <div class="mock-ui-content">
+                                <div class="classification-card">
+                                    <div class="classification-header">
+                                        <div class="classification-title">👤 David Morrison — CFO</div>
+                                    </div>
+                                    <div style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.6;">
+                                        • Budget pressures - needs clear ROI<br>
+                                        • Risk-averse after vendor failure<br>
+                                        • Reports to board quarterly
+                                    </div>
+                                </div>
+                                <div class="classification-card">
+                                    <div class="classification-header">
+                                        <div class="classification-title">👤 Jennifer Park — CTO</div>
+                                    </div>
+                                    <div style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.6;">
+                                        • Wants API-first architecture<br>
+                                        • Led failed CompetitorX implementation<br>
+                                        • Security & compliance top priority
+                                    </div>
+                                </div>
+                                <div class="classification-card">
+                                    <div class="classification-header">
+                                        <div class="classification-title">⚠️ Competitive Situation</div>
+                                    </div>
+                                    <div style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.6;">
+                                        CompetitorX: 14-month implementation (promised 6), $800K over budget, cancelled after 18 months
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3.2: Voice Practice -->
+                    <div class="step-card reverse">
+                        <div class="step-info">
+                            <div class="step-badge">Step 3.2</div>
+                            <h3>Voice Practice Session</h3>
+                            <p>Sarah presents her slides while the AI buyer persona (customized as David Morrison) asks tough questions, references the CompetitorX failure, and pushes back on ROI claims—just like in a real meeting.</p>
+                            <div class="step-features">
+                                <div class="step-feature">
+                                    <div class="step-feature-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="20 6 9 17 4 12"/>
+                                        </svg>
+                                    </div>
+                                    <span>Real-time voice conversation</span>
+                                </div>
+                                <div class="step-feature">
+                                    <div class="step-feature-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="20 6 9 17 4 12"/>
+                                        </svg>
+                                    </div>
+                                    <span>AI sees actual slides being presented</span>
+                                </div>
+                                <div class="step-feature">
+                                    <div class="step-feature-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="20 6 9 17 4 12"/>
+                                        </svg>
+                                    </div>
+                                    <span>Dynamic questions based on answers</span>
+                                </div>
+                                <div class="step-feature">
+                                    <div class="step-feature-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="20 6 9 17 4 12"/>
+                                        </svg>
+                                    </div>
+                                    <span>Real-time coaching cues</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mock-ui">
+                            <div class="mock-ui-header">
+                                <div class="mock-ui-dot red"></div>
+                                <div class="mock-ui-dot yellow"></div>
+                                <div class="mock-ui-dot green"></div>
+                                <div class="mock-ui-title">Practice Session — David Morrison (CFO)</div>
+                            </div>
+                            <div class="mock-ui-content" style="padding: 1rem;">
+                                <div class="training-interface">
+                                    <div class="training-slides">
+                                        <div class="training-slide-thumb">1</div>
+                                        <div class="training-slide-thumb">2</div>
+                                        <div class="training-slide-thumb active">3</div>
+                                        <div class="training-slide-thumb">4</div>
+                                        <div class="training-slide-thumb">5</div>
+                                    </div>
+                                    <div class="training-main">
+                                        <div class="training-slide-preview">
+                                            <h4>Slide 3: Why Solutions Fail</h4>
+                                            <div style="font-size: 0.75rem; color: var(--text-muted);">
+                                                ❌ Rigid architecture<br>
+                                                ❌ Lengthy timelines<br>
+                                                ❌ Hidden costs
+                                            </div>
+                                        </div>
+                                        <div class="training-transcript">
+                                            <p><span class="speaker">David:</span> "I appreciate you walking us through this, but I have to be direct—we went through something similar last year. What makes TechVantage any different?"</p>
+                                        </div>
+                                    </div>
+                                    <div class="persona-panel">
+                                        <div class="persona-avatar">
+                                            👤
+                                            <div class="persona-speaking">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                                                </svg>
+                                            </div>
+                                        </div>
+                                        <div class="persona-info">
+                                            <div class="persona-name">David Morrison</div>
+                                            <div class="persona-role">CFO • FinanceFirst</div>
+                                        </div>
+                                        <div class="voice-controls">
+                                            <button class="voice-btn active">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                                                </svg>
+                                            </button>
+                                            <button class="voice-btn">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                                                    <line x1="23" y1="9" x2="17" y2="15"/>
+                                                    <line x1="17" y1="9" x2="23" y2="15"/>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3.3: Feedback Scorecard -->
+                    <div class="step-card">
+                        <div class="step-info">
+                            <div class="step-badge">Step 3.3</div>
+                            <h3>Structured Feedback</h3>
+                            <p>After the session, Sarah receives a detailed scorecard with strengths, areas for improvement, recommended phrases, and specific Phase 1 content to review before her real meeting.</p>
+                            <div class="step-features">
+                                <div class="step-feature">
+                                    <div class="step-feature-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="20 6 9 17 4 12"/>
+                                        </svg>
+                                    </div>
+                                    <span>Overall score: 78/100</span>
+                                </div>
+                                <div class="step-feature">
+                                    <div class="step-feature-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="20 6 9 17 4 12"/>
+                                        </svg>
+                                    </div>
+                                    <span>Category breakdown with grades</span>
+                                </div>
+                                <div class="step-feature">
+                                    <div class="step-feature-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="20 6 9 17 4 12"/>
+                                        </svg>
+                                    </div>
+                                    <span>Timestamped key moments</span>
+                                </div>
+                                <div class="step-feature">
+                                    <div class="step-feature-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="20 6 9 17 4 12"/>
+                                        </svg>
+                                    </div>
+                                    <span>Phase 1 content recommendations</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mock-ui">
+                            <div class="mock-ui-header">
+                                <div class="mock-ui-dot red"></div>
+                                <div class="mock-ui-dot yellow"></div>
+                                <div class="mock-ui-dot green"></div>
+                                <div class="mock-ui-title">Session Feedback</div>
+                            </div>
+                            <div class="mock-ui-content">
+                                <div class="scorecard">
+                                    <div class="score-header">
+                                        <div class="score-circle">
+                                            <span class="score-value">78</span>
+                                        </div>
+                                        <div class="score-summary">
+                                            <h4>Great Session!</h4>
+                                            <p>Strong competitive positioning. Room to improve on ROI defense.</p>
+                                        </div>
+                                    </div>
+                                    <div class="score-categories">
+                                        <div class="score-category">
+                                            <div class="score-category-label">Clarity</div>
+                                            <div class="score-category-grade">B+</div>
+                                        </div>
+                                        <div class="score-category">
+                                            <div class="score-category-label">Data Use</div>
+                                            <div class="score-category-grade">A</div>
+                                        </div>
+                                        <div class="score-category">
+                                            <div class="score-category-label">Objections</div>
+                                            <div class="score-category-grade">B-</div>
+                                        </div>
+                                        <div class="score-category">
+                                            <div class="score-category-label">Confidence</div>
+                                            <div class="score-category-grade">B</div>
+                                        </div>
+                                    </div>
+                                    <div class="score-feedback">
+                                        <h5>💪 Key Strength</h5>
+                                        <p>Excellent pivot when David brought up CompetitorX. You acknowledged the concern directly and offered specific proof points.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <div class="cta-content">
+                <h2>Ready to Transform Your Sales Process?</h2>
+                <p>Symphony takes your sales team from scattered content to confident, pitch-perfect presentations.</p>
+                <div class="cta-buttons">
+                    <a href="#" class="btn btn-primary">Get Started</a>
+                    <a href="#" class="btn btn-secondary">Learn More</a>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>Symphony — AI-Powered Sales Enablement • © 2026</p>
+        </footer>
+    </main>
+
+    <script>
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Animate elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.step-card, .scenario-card, .phase-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+            observer.observe(el);
+        });
+
+        // Interactive slide thumbnails
+        document.querySelectorAll('.slide-thumb, .training-slide-thumb').forEach(thumb => {
+            thumb.addEventListener('click', function() {
+                this.parentElement.querySelectorAll('.slide-thumb, .training-slide-thumb').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
