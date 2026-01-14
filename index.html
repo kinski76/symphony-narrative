@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,7 +11,7 @@
             --symphony-purple-dark: #5038C0;
             --symphony-blue: #3B82F6;
             --symphony-cyan: #06B6D4;
-            --symphony-green: #10B981;
+            --symphony-green: #12B7A8;
             --symphony-orange: #F59E0B;
             --symphony-pink: #EC4899;
             --bg-dark: #FAFBFC;
@@ -42,10 +42,19 @@
             overflow-x: hidden;
         }
 
+        p {
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
         h1, h2, h3, h4, h5, h6 {
             font-family: 'Roboto', sans-serif;
             letter-spacing: -0.02em;
             font-weight: 500;
+        }
+
+        h3 {
+            line-height: 30px;
         }
 
         h1 {
@@ -56,6 +65,7 @@
         h2 {
             letter-spacing: -0.03em;
             font-weight: 700;
+            line-height: 40px;
         }
 
         /* Animated Background */
@@ -101,7 +111,7 @@
             justify-content: center;
             align-items: center;
             text-align: center;
-            padding: 4rem 2rem;
+            padding: 8rem 2rem 4rem 2rem;
             position: relative;
         }
 
@@ -113,11 +123,11 @@
 
         .hero h1 {
             font-family: 'Roboto', sans-serif;
-            font-size: 60px;
+            font-size: 96px;
             font-weight: 700;
             letter-spacing: -0.03em;
             line-height: 1.1;
-            margin-bottom: 1.5rem;
+            margin-bottom: 0.5rem;
             max-width: 900px;
             animation: fadeInUp 0.8s ease-out 0.1s both;
         }
@@ -215,7 +225,7 @@
             letter-spacing: -0.02em;
             margin: 0;
             color: white;
-            line-height: 1.1;
+            line-height: 30px;
         }
 
         .phase-card p {
@@ -259,12 +269,15 @@
             font-size: 3rem;
             font-weight: 700;
             letter-spacing: -0.03em;
-            margin-bottom: 1rem;
+            margin-bottom: 0.25rem;
+            line-height: 40px;
         }
 
         .scenario-header p {
             color: var(--text-secondary);
             font-size: 1.1rem;
+            margin-top: 20px;
+            margin-bottom: 20px;
         }
 
         .scenario-cards {
@@ -275,15 +288,17 @@
 
         .scenario-card {
             padding: 2rem;
-            background: var(--bg-card);
+            background: #FAFAFA;
             border: none;
-            border-radius: 16px;
+            border-radius: 32px;
             transition: all 0.3s ease;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.04);
         }
 
         .scenario-card:hover {
-            background: var(--bg-card-hover);
+            background: #F8F8F8;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.06);
+            transform: translateY(-2px);
         }
 
         .scenario-card-icon {
@@ -353,23 +368,16 @@
             font-weight: 700;
             letter-spacing: -0.04em;
             line-height: 1;
-            background: linear-gradient(135deg, var(--symphony-purple), var(--symphony-cyan));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            opacity: 0.3;
+            color: #241E60;
+            opacity: 1;
         }
 
         .phase-section.phase-2-section .phase-number {
-            background: linear-gradient(135deg, var(--symphony-blue), var(--symphony-cyan));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: #241E60;
         }
 
         .phase-section.training-section .phase-number {
-            background: linear-gradient(135deg, var(--symphony-pink), var(--symphony-orange));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: #241E60;
         }
 
         .phase-header-text h2 {
@@ -377,12 +385,15 @@
             font-size: 2.5rem;
             font-weight: 700;
             letter-spacing: -0.03em;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.25rem;
+            line-height: 40px;
         }
 
         .phase-header-text p {
             color: var(--text-secondary);
             font-size: 1.1rem;
+            margin-top: 20px;
+            margin-bottom: 20px;
         }
 
         /* Step Cards */
@@ -396,19 +407,27 @@
             grid-template-columns: 1fr 1fr;
             gap: 3rem;
             align-items: center;
-            padding: 3rem;
-            background: var(--bg-card);
+            padding: 3rem 6px 3rem 6px;
+            background: transparent;
             border: none;
-            border-radius: 24px;
+            border-radius: 32px;
             transition: all 0.3s ease;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            box-shadow: none;
+            color: rgba(26, 27, 35, 1);
         }
 
         .step-card:hover {
+            background: transparent;
+            box-shadow: none;
+            transform: translateY(-2px);
         }
 
         .step-card.reverse {
             direction: rtl;
+            background-color: rgba(255, 255, 255, 0);
+            box-shadow: none;
+            padding-left: 6px;
+            padding-right: 6px;
         }
 
         .step-card.reverse > * {
@@ -424,24 +443,27 @@
             align-items: center;
             gap: 0.5rem;
             padding: 0.4rem 0.8rem;
-            background: rgba(107, 78, 230, 0.15);
+            background: transparent;
+            border: 1px solid #F28C38;
             border-radius: 999px;
             font-size: 0.75rem;
             font-weight: 600;
-            color: var(--symphony-purple);
+            color: #F28C38;
             text-transform: uppercase;
             letter-spacing: 0.05em;
             margin-bottom: 1rem;
         }
 
         .phase-2-section .step-badge {
-            background: rgba(6, 182, 212, 0.15);
-            color: var(--symphony-cyan);
+            background: transparent;
+            border: 1px solid #F28C38;
+            color: #F28C38;
         }
 
         .training-section .step-badge {
-            background: rgba(236, 72, 153, 0.15);
-            color: var(--symphony-pink);
+            background: transparent;
+            border: 1px solid #F28C38;
+            color: #F28C38;
         }
 
         .step-info h3 {
@@ -450,6 +472,7 @@
             font-weight: 600;
             letter-spacing: -0.02em;
             margin-bottom: 1rem;
+            line-height: 30px;
         }
 
         .step-info p {
@@ -468,18 +491,19 @@
             align-items: center;
             gap: 0.75rem;
             font-size: 0.9rem;
-            color: var(--text-secondary);
+            color: #3A3F47;
         }
 
         .step-feature-icon {
             width: 24px;
             height: 24px;
-            background: rgba(16, 185, 129, 0.15);
-            border-radius: 6px;
+            background: rgba(18, 183, 168, 0.15);
+            border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
+            color: rgba(13, 130, 120, 1);
         }
 
         .step-feature-icon svg {
@@ -490,11 +514,11 @@
 
         /* Mock UI Components */
         .mock-ui {
-            background: #F8F9FA;
+            background: #FAFAFA;
             border: none;
-            border-radius: 16px;
+            border-radius: 32px;
             overflow: hidden;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.04);
         }
 
         .mock-ui-header {
@@ -514,7 +538,7 @@
 
         .mock-ui-dot.red { background: #FF5F56; }
         .mock-ui-dot.yellow { background: #FFBD2E; }
-        .mock-ui-dot.green { background: #27CA40; }
+        .mock-ui-dot.green { background: #12B7A8; }
 
         .mock-ui-title {
             flex: 1;
@@ -531,12 +555,13 @@
         /* Upload UI */
         .upload-zone {
             border: none;
-            border-radius: 12px;
+            border-radius: 24px;
             padding: 2rem;
             text-align: center;
             margin-bottom: 1.5rem;
             transition: all 0.3s ease;
-            background: rgba(0,0,0,0.01);
+            background: #FAFAFA;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04), 0 1px 4px rgba(0, 0, 0, 0.02);
         }
 
         .upload-zone:hover {
@@ -576,9 +601,10 @@
             align-items: center;
             gap: 0.75rem;
             padding: 0.75rem 1rem;
-            background: rgba(0,0,0,0.02);
-            border-radius: 8px;
+            background: #FAFAFA;
+            border-radius: 16px;
             font-size: 0.85rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
         }
 
         .file-icon {
@@ -623,11 +649,12 @@
 
         /* Classification UI */
         .classification-card {
-            background: rgba(0,0,0,0.02);
+            background: #FAFAFA;
             border: none;
-            border-radius: 12px;
+            border-radius: 24px;
             padding: 1.25rem;
             margin-bottom: 1rem;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04), 0 1px 4px rgba(0, 0, 0, 0.02);
         }
 
         .classification-header {
@@ -644,7 +671,7 @@
 
         .confidence-badge {
             padding: 0.25rem 0.5rem;
-            background: rgba(16, 185, 129, 0.15);
+            background: rgba(18, 183, 168, 0.15);
             border-radius: 4px;
             font-size: 0.7rem;
             color: var(--symphony-green);
@@ -658,15 +685,18 @@
 
         .tag {
             padding: 0.35rem 0.75rem;
-            background: rgba(107, 78, 230, 0.15);
-            border-radius: 6px;
+            background: transparent;
+            border: 1px solid #000000;
+            border-radius: 999px;
             font-size: 0.75rem;
-            color: var(--symphony-purple);
+            color: #000000;
         }
 
         .tag.active {
-            background: var(--symphony-purple);
+            background: #000000;
+            border: 1px solid #000000;
             color: white;
+            border-radius: 999px;
         }
 
         /* Chat UI */
@@ -814,12 +844,13 @@
         }
 
         .current-slide {
-            background: linear-gradient(135deg, rgba(107, 78, 230, 0.05), rgba(6, 182, 212, 0.05));
+            background: #FAFAFA;
             border: none;
-            border-radius: 12px;
+            border-radius: 24px;
             padding: 1.5rem;
             display: flex;
             flex-direction: column;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04), 0 1px 4px rgba(0, 0, 0, 0.02);
         }
 
         .slide-title {
@@ -859,7 +890,7 @@
         /* Training UI */
         .training-interface {
             display: grid;
-            grid-template-columns: 100px 1fr 140px;
+            grid-template-columns: 100px 1fr;
             gap: 1rem;
             height: 350px;
         }
@@ -891,12 +922,13 @@
         }
 
         .training-main {
-            background: rgba(0,0,0,0.02);
+            background: #FAFAFA;
             border: none;
-            border-radius: 12px;
+            border-radius: 24px;
             padding: 1rem;
             display: flex;
             flex-direction: column;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04), 0 1px 4px rgba(0, 0, 0, 0.02);
         }
 
         .training-slide-preview {
@@ -1042,8 +1074,8 @@
         }
 
         .score-circle {
-            width: 70px;
-            height: 70px;
+            width: 90px;
+            height: 68px;
             background: conic-gradient(var(--symphony-green) 0% 78%, rgba(255,255,255,0.1) 78% 100%);
             border-radius: 50%;
             display: flex;
@@ -1065,7 +1097,7 @@
             position: relative;
             z-index: 1;
             font-size: 1.25rem;
-            font-weight: 700;
+            font-weight: 900;
             color: var(--symphony-green);
         }
 
@@ -1110,8 +1142,7 @@
         }
 
         .score-feedback {
-            background: rgba(16, 185, 129, 0.1);
-            border-left: 3px solid var(--symphony-green);
+            background: rgba(18, 183, 168, 0.1);
             border-radius: 0 8px 8px 0;
             padding: 0.75rem 1rem;
         }
@@ -1310,7 +1341,11 @@
 
         @media (max-width: 768px) {
             .hero h1 {
-                font-size: 2.5rem;
+                font-size: 4rem;
+            }
+
+            .file-status {
+                display: none;
             }
 
             .phase-header {
@@ -1333,13 +1368,13 @@
         <!-- Hero Section -->
         <section class="hero" id="overview">
             <h1>Symphony</h1>
-            <h2 style="font-size: 1.5rem; font-weight: 400; color: var(--text-secondary); margin-bottom: 1.5rem; animation: fadeInUp 0.8s ease-out 0.15s both;">Turning content into confidence</h2>
-            <p>See how Symphony transforms scattered sales collateral into practiced, pitch-perfect presentations through three integrated phases.</p>
+            <h2 style="font-size: 1.6rem; font-weight: 700; color: #1A1B23; margin-bottom: 2rem; animation: fadeInUp 0.8s ease-out 0.15s both; letter-spacing: -0.02em; line-height: 1.0;">Turning content into confidence</h2>
+            <p>See how Symphony transforms scattered sales collateral into practised, pitch-perfect presentations through three integrated phases.</p>
             
             <div class="workflow-phases">
                 <div class="phase-card phase-1">
                     <div class="phase-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
                             <polyline points="14 2 14 8 20 8"/>
                             <line x1="16" y1="13" x2="8" y2="13"/>
@@ -1354,7 +1389,7 @@
                 
                 <div class="phase-card phase-2">
                     <div class="phase-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                             <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
                         </svg>
                     </div>
@@ -1366,7 +1401,7 @@
                 
                 <div class="phase-card training">
                     <div class="phase-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                             <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
                             <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
                             <line x1="12" y1="19" x2="12" y2="22"/>
@@ -1490,7 +1525,7 @@
                                 <div class="mock-ui-dot red"></div>
                                 <div class="mock-ui-dot yellow"></div>
                                 <div class="mock-ui-dot green"></div>
-                                <div class="mock-ui-title">Symphony — Librarian Workbench</div>
+                                <div class="mock-ui-title">Symphony — Workbench</div>
                             </div>
                             <div class="mock-ui-content">
                                 <div class="upload-zone">
@@ -1594,9 +1629,9 @@
                                         <div class="confidence-badge">92% confidence</div>
                                     </div>
                                     <div class="tag-list">
-                                        <span class="tag active">🌐 Global</span>
-                                        <span class="tag">👥 Enterprise Team</span>
-                                        <span class="tag active">🏭 Financial Services</span>
+                                        <span class="tag active">Global</span>
+                                        <span class="tag">Enterprise Team</span>
+                                        <span class="tag active">Financial Services</span>
                                     </div>
                                 </div>
                                 <div class="classification-card">
@@ -1731,7 +1766,7 @@
                     <div class="phase-number">02</div>
                     <div class="phase-header-text">
                         <h2>AI-Powered Sales Copilot</h2>
-                        <p>Sarah generates a customized pitch deck using natural language requests</p>
+                        <p>Sarah generates a customised pitch deck using natural language requests</p>
                     </div>
                 </div>
 
@@ -1741,7 +1776,7 @@
                         <div class="step-info">
                             <div class="step-badge">Step 2.1</div>
                             <h3>Natural Language Request</h3>
-                            <p>Sarah uses the Context Chat to request a customized pitch deck, providing details about the prospect, attendees, and key concerns to address.</p>
+                            <p>Sarah uses the Context Chat to request a customised pitch deck, providing details about the prospect, attendees, and key concerns to address.</p>
                             <div class="step-features">
                                 <div class="step-feature">
                                     <div class="step-feature-icon">
@@ -1793,7 +1828,7 @@
                                         </div>
                                         <div class="chat-message">
                                             <div class="chat-avatar">S</div>
-                                            <div class="chat-bubble">I'll create a customized 13-slide deck focused on ROI for David and technical architecture for Jennifer. I'll address the CompetitorX failure indirectly and include the MidWest Regional Bank case study...</div>
+                                            <div class="chat-bubble">I'll create a customised 13-slide deck focused on ROI for David and technical architecture for Jennifer. I'll address the CompetitorX failure indirectly and include the MidWest Regional Bank case study...</div>
                                         </div>
                                     </div>
                                     <div class="chat-input-area">
@@ -1817,7 +1852,7 @@
                         <div class="step-info">
                             <div class="step-badge">Step 2.2</div>
                             <h3>Pitch Deck Generated</h3>
-                            <p>Symphony generates a complete 13-slide deck directly to the canvas, with each slide customized for the meeting context and backed by Phase 1 evidence.</p>
+                            <p>Symphony generates a complete 13-slide deck directly to the canvas, with each slide customised for the meeting context and backed by Phase 1 evidence.</p>
                             <div class="step-features">
                                 <div class="step-feature">
                                     <div class="step-feature-icon">
@@ -1905,7 +1940,7 @@
                     <div class="phase-number">03</div>
                     <div class="phase-header-text">
                         <h2>AI-Powered Pitch Practice</h2>
-                        <p>Sarah practices her pitch with AI buyer personas customized to her actual meeting</p>
+                        <p>Sarah practices her pitch with AI buyer personas customised to her actual meeting</p>
                     </div>
                 </div>
 
@@ -1915,7 +1950,7 @@
                         <div class="step-info">
                             <div class="step-badge">Step 3.1</div>
                             <h3>Meeting Context Input</h3>
-                            <p>Before practicing, Sarah adds specific context about her upcoming meeting—attendees, their concerns, competitive situation, and deal details. This makes AI personas behave like her actual buyers.</p>
+                            <p>Before practising, Sarah adds specific context about her upcoming meeting—attendees, their concerns, competitive situation, and deal details. This makes AI personas behave like her actual buyers.</p>
                             <div class="step-features">
                                 <div class="step-feature">
                                     <div class="step-feature-icon">
@@ -2015,7 +2050,7 @@
                         <div class="step-info">
                             <div class="step-badge">Step 3.2</div>
                             <h3>Voice Practice Session</h3>
-                            <p>Sarah presents her slides while the AI buyer persona (customized as David Morrison) asks tough questions, references the CompetitorX failure, and pushes back on ROI claims—just like in a real meeting.</p>
+                            <p>Sarah presents her slides while the AI buyer persona (customised as David Morrison) asks tough questions, references the CompetitorX failure, and pushes back on ROI claims—just like in a real meeting.</p>
                             <div class="step-features">
                                 <div class="step-feature">
                                     <div class="step-feature-icon">
@@ -2080,37 +2115,6 @@
                                             <p><span class="speaker">David:</span> "I appreciate you walking us through this, but I have to be direct—we went through something similar last year. What makes TechVantage any different?"</p>
                                         </div>
                                     </div>
-                                    <div class="persona-panel">
-                                        <div class="persona-avatar">
-                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width: 40px; height: 40px;">
-                                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                                                <circle cx="12" cy="7" r="4"></circle>
-                                            </svg>
-                                            <div class="persona-speaking">
-                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
-                                                </svg>
-                                            </div>
-                                        </div>
-                                        <div class="persona-info">
-                                            <div class="persona-name">David Morrison</div>
-                                            <div class="persona-role">CFO • FinanceFirst</div>
-                                        </div>
-                                        <div class="voice-controls">
-                                            <button class="voice-btn active">
-                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
-                                                </svg>
-                                            </button>
-                                            <button class="voice-btn">
-                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-                                                    <line x1="23" y1="9" x2="17" y2="15"/>
-                                                    <line x1="17" y1="9" x2="23" y2="15"/>
-                                                </svg>
-                                            </button>
-                                        </div>
-                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -2167,12 +2171,12 @@
                             <div class="mock-ui-content">
                                 <div class="scorecard">
                                     <div class="score-header">
-                                        <div class="score-circle">
-                                            <span class="score-value">78</span>
-                                        </div>
                                         <div class="score-summary">
                                             <h4>Great Session!</h4>
-                                            <p>Strong competitive positioning. Room to improve on ROI defense.</p>
+                                            <p>Strong competitive positioning. Room to improve on ROI defence.</p>
+                                        </div>
+                                        <div class="score-circle">
+                                            <span class="score-value">78</span>
                                         </div>
                                     </div>
                                     <div class="score-categories">
@@ -2195,12 +2199,6 @@
                                     </div>
                                     <div class="score-feedback">
                                         <h5 style="display: flex; align-items: center; gap: 0.5rem;">
-                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width: 14px; height: 14px;">
-                                                <path d="M6 9H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-2"></path>
-                                                <path d="M6 1v8"></path>
-                                                <path d="M10 5h4"></path>
-                                                <path d="M14 1v8"></path>
-                                            </svg>
                                             Key Strength
                                         </h5>
                                         <p>Excellent pivot when David brought up CompetitorX. You acknowledged the concern directly and offered specific proof points.</p>
@@ -2209,18 +2207,6 @@
                             </div>
                         </div>
                     </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- CTA Section -->
-        <section class="cta-section">
-            <div class="cta-content">
-                <h2>Ready to Transform Your Sales Process?</h2>
-                <p>Symphony takes your sales team from scattered content to confident, pitch-perfect presentations.</p>
-                <div class="cta-buttons">
-                    <a href="#" class="btn btn-primary">Get Started</a>
-                    <a href="#" class="btn btn-secondary">Learn More</a>
                 </div>
             </div>
         </section>
